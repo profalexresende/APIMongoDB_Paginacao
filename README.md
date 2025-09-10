@@ -1,55 +1,28 @@
-# 🚀 Projeto C# com MongoDB Atlas (Porta 443)
+# API .NET Core com Paginação
 
-Este repositório demonstra como conectar uma aplicação **C#** ao **MongoDB Atlas** utilizando a **porta 443** (TLS/HTTPS), ideal para redes que bloqueiam a porta padrão `27017`.
+Este projeto é uma API RESTful desenvolvida com **.NET Core**, que implementa a funcionalidade de **paginaçao** para lidar com grandes conjuntos de dados e facilitar o consumo eficiente dos recursos da API.
 
----
+## Descrição
 
-## 📋 Pré-requisitos
+Esta API permite a consulta de dados com suporte a **paginação**, garantindo que os consumidores da API possam obter os dados em partes menores, facilitando a navegação e melhorando o desempenho. A paginação é útil principalmente quando o número de itens retornados pode ser muito grande, oferecendo a possibilidade de obter apenas uma "página" dos resultados por vez.
 
-- Conta gratuita no [MongoDB Atlas](https://www.mongodb.com/atlas)
-- [.NET 8 SDK](https://dotnet.microsoft.com/download)
-- [Visual Studio 2022](https://visualstudio.microsoft.com/) ou VS Code
-- Pacote NuGet **MongoDB.Driver**
+### Características do Projeto
 
----
+- **.NET Core**: A API foi construída utilizando o framework **.NET Core**, conhecido por sua performance e flexibilidade.
+- **Paginação**: Implementação de paginação nos endpoints, permitindo que o cliente controle a quantidade de resultados retornados.
+- **RESTful**: A API segue os princípios REST para promover uma comunicação simples e escalável entre sistemas.
+- **Swagger**: Documentação interativa para facilitar a exploração da API.
 
-## 🛠 Configuração do MongoDB Atlas
+## Estrutura do Projeto
 
-### 1️⃣ Criar Cluster
-1. Acesse o MongoDB Atlas.
-2. Clique em **Build a Cluster** e escolha o **Free Tier**.
+- **Controllers**: Controladores responsáveis por gerenciar as requisições HTTP e retornar respostas paginadas.
+- **Models**: Contém as entidades de dados da aplicação.
+- **DTOs** (Data Transfer Objects): Usados para transferir dados entre o cliente e o servidor.
+- **Services**: Lógica de negócios da aplicação, incluindo a implementação de filtros e paginação.
 
-### 2️⃣ Liberar IPs
-1. Vá em **Security → Network Access**.
-2. Clique em **Add IP Address**.
-3. Escolha **Allow Access from Anywhere**.
-4. Salve `0.0.0.0/0`.
+## Como Rodar o Projeto
 
-### 3️⃣ Criar Usuário
-1. Vá em **Security → Database Access**.
-2. Clique em **Add New Database User**.
-3. Defina usuário e senha.
-4. Dê permissões **Atlas Admin** ou **Read and write to any database**.
+### Pré-requisitos
 
-> ⚠ Se a senha tiver caracteres especiais (`@ # % !`), use **URL encode**:
-> - `@` → `%40`
-> - `#` → `%23`
-> - `%` → `%25`
-
-### 4️⃣ Obter String de Conexão SRV (porta 443)
-1. No Atlas: **Clusters → Connect → Drivers**.
-2. Copie a string:
-   mongodb+srv://USUARIO:SENHA@cluster0.abc123.mongodb.net/?retryWrites=true&w=majority&appName=Cluster0
-3. O prefixo `mongodb+srv://` indica conexão **TLS via porta 443**.
-
----
-
-## 📦 Criando o Projeto C#
-
-### Criar Console App
-```bash
-dotnet new console -n MongoDBPorta443
-cd MongoDBPorta443
-dotnet add package MongoDB.Driver
-
-
+- [Microsoft .NET SDK](https://dotnet.microsoft.com/download) (versão recomendada: 6.0 ou superior)
+- [Visual Studio](https://visualstudio.microsoft.com/) ou qualquer outro editor de sua preferência.
